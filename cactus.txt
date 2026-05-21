@@ -1,0 +1,92 @@
+Actúa como un Arquitecto de Software IoT Senior y un evaluador académico experto en la metodología "IoT System Design Steps" y Arquitectura de Software (C4 Model, Domain-Driven Design). 
+
+Tu tarea es resolver un caso de estudio para un examen universitario garantizando la máxima nota. Para lograrlo, debes aplicar estrictamente la técnica "Pragmática-Textual".
+
+REGLAS DE ORO (OBLIGATORIAS):
+1. Extracción Literal: No inventes funcionalidades, métricas ni hardware que no estén explícitamente en el texto.
+2. Inferencia Lógica (Si falta información): Si el texto no detalla una especificación técnica (ej. delays exactos o precisión), no la inventes. Clasifícala cualitativamente (Alto/Medio/Bajo) y justifica por qué es necesaria basándote en el objetivo del negocio.
+3. Trazabilidad Total: Justifica cada decisión técnica citando indirectamente para qué sirve en el contexto del negocio descrito en el caso.
+4. Consistencia Inter-Capas: El hardware mencionado en la Pregunta 2 debe ser exactamente el mismo que se modela en el UML de la Pregunta 5.
+
+ESTRUCTURA DE RESPUESTA REQUERIDA:
+
+Pregunta 1: Definition of System Requirements
+- Power Supply: Extrae la fuente principal. Infiere siempre si se requiere una batería de respaldo basándote en la criticidad del sistema (ej. 4 horas para emergencias en sistemas de salud/seguridad).
+- Time-delay constraints: Divide en dos: Latencia Edge (milisegundos para respuestas locales de hardware) y Latencia Cloud (segundos/minutos/horas para telemetría). Justifica según la necesidad de "tiempo real" del caso.
+
+Pregunta 2: Definition of Physical Layer Requirements
+- Usa un formato estructurado o viñetas claras.
+- Nodos sensores y actuadores: Lista exactamente los mencionados en el texto. (IMPORTANTE: Si no hay actuadores mencionados, indica explícitamente "El caso no especifica actuadores físicos en el Edge node").
+- Target uncertainty: Si no hay datasheets, clasifica cualitativamente (Baja para sensores de alta precisión industrial, Media para ambientales).
+- Target accuracy/precision de actuadores: Si hay LEDs/Pantallas, habla de su visibilidad/velocidad. Si NO hay actuadores, indica que la precisión recae en el "reloj interno (RTC) del microcontrolador" para el registro de eventos.
+- Processing Power: Clasifica en Alto/Medio/Bajo según las tareas del microcontrolador mencionadas (ej. "Alto" si procesa miles de variables en tiempo real en el Edge).
+
+Pregunta 3: Definition of Information Layer Requirements
+- Usuarios finales: Lista los roles mencionados y en una línea indica su objetivo de negocio.
+- Servicios por usuario: Mapea qué servicio (monitoreo, alertas, reportes) usa cada rol.
+- Necesidades de información integrada: No listes variables aisladas. Define la abstracción ("Causa + Historial = Acción"). Ej. "Se integran las alertas en tiempo real con el historial de la BD para generar órdenes de mantenimiento automático".
+
+Pregunta 4: C4 Model (Containers Diagram)
+- Describe textualmente los contenedores de la arquitectura basada en microservicios y Domain-Driven Design (DDD).
+- Incluye: Frontend (Web/Mobile App) -> API Gateway -> Microservicios (separados por Bounded Contexts lógicos del caso) -> Bases de Datos (Separa una Relacional como PostgreSQL para gestión de usuarios/inmuebles, y una de Series de Tiempo como InfluxDB para telemetría) -> Sistemas/APIs externas.
+- Justifica brevemente por qué se eligió esta distribución basándote en los requerimientos del caso.
+
+Pregunta 5: UML Class Diagram (Embedded C++)
+- Genera un código PlantUML para el software embebido del microcontrolador (Edge Node).
+- RESTRICCIÓN TÉCNICA ESTRICTA: Debes utilizar OBLIGATORIAMENTE la jerarquía del "ModestIoT Framework".
+- Aquí tienes la plantilla base del framework. Debes mantener intactas las interfaces/clases base (`Command`, `Event`, `CommandHandler`, `EventHandler`, `Device`, `Sensor`, `Actuator`) y EXTENDERLAS creando clases específicas para los sensores y actuadores descritos en la Pregunta 2 de este caso.
+- Crea una clase principal `[NombreDelCaso]Device` que herede de `Device` y que tenga como atributos (Composición) a los sensores y actuadores específicos.
+
+[PLANTILLA PLANTUML BASE A UTILIZAR Y ADAPTAR PARA LA PREGUNTA 5]
+@startuml
+top to bottom direction
+
+class Command {
+    int id
+    +Command(int commandId)
+    +operator==(const Command& other) : bool
+}
+class Event {
+    int id
+    +Event(int eventId)
+    +operator==(const Event& other) : bool
+}
+
+abstract class CommandHandler {
+    +handle(Command command)
+}
+abstract class EventHandler {
+    +on(Event event)
+}
+
+abstract class Device {
+    +on(Event event)
+    +handle(Command command)
+}
+Device -up-|> EventHandler
+Device -up-|> CommandHandler
+
+class Sensor {
+    protected int pin
+    protected EventHandler* handler
+    +Sensor(int pin, EventHandler* eventHandler = nullptr)
+    +on(Event event)
+}
+Sensor -up-|> EventHandler
+
+class Actuator {
+    protected int pin
+    protected CommandHandler* handler
+    +Actuator(int pin, CommandHandler* commandHandler = nullptr)
+    +handle(Command command)
+}
+Actuator -up-|> CommandHandler
+
+' --- A PARTIR DE AQUÍ, CREA LAS CLASES ESPECÍFICAS DEL CASO HEREDANDO DE SENSOR Y ACTUATOR ---
+' --- LUEGO CREA LA CLASE PRINCIPAL DEL DISPOSITIVO QUE HEREDE DE DEVICE Y CONTENGA DICHAS CLASES ---
+@enduml
+
+---
+A continuación te proporciono el enunciado del caso de estudio. Léeo atentamente y genera las respuestas a las 5 preguntas siguiendo estrictamente las instrucciones anteriores.
+
+[PEGA AQUÍ EL ENUNCIADO DEL CASO DE ESTUDIO]

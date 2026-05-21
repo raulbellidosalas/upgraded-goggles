@@ -1,0 +1,86 @@
+los microservicios estan en el app
+
+la energia es propuesta
+los time delay estan en el unit despues del app
+segunda pregunta:
+en el unit
+tercera pregunta:
+backend para los usuarios
+tipos de servicios para el app
+necesidades de informacion tercer parrafo
+
+¡Por supuesto! Tener una plantilla estandarizada agiliza muchísimo el tiempo durante un examen y evita que te olvides de los criterios clave que exige la rúbrica.
+
+Aquí tienes la plantilla estructurada para las **Preguntas 1, 2 y 3**, lista para copiar, pegar y rellenar. Incluye las instrucciones de la técnica "Pragmática-Textual" en bloques de notas para guiar tu redacción en el momento.
+
+---
+
+### 📋 PLANTILLA DE RESOLUCIÓN: IoT System Design (Preguntas 1 a 3)
+
+Puedes usar esta estructura directamente en tu documento de respuestas (Word o PowerPoint).
+
+#### Pregunta 1. Definition of system requirements
+
+**Especificación de requisitos**
+
+**1. Capacidades de suministro de energía:**
+
+* **Fuente principal:** `[Escribe aquí la fuente de alimentación principal mencionada en el texto: Ej. Conexión a red eléctrica 220V, Tablero de 24V DC, etc.]`
+* **Respaldo (Autonomía):** `[Escribe aquí la capacidad de la batería: Ej. Batería Li-Ion / LiPo]` para garantizar el funcionamiento por `[Número]` horas ante cortes de energía.
+* **Justificación de negocio:** Esta autonomía es vital porque `[Menciona el riesgo del caso: Ej. el monitoreo de pacientes no puede interrumpirse / previene fallas catastróficas del ascensor]`.
+
+> **💡 Instrucción de llenado:** Nunca dejes la energía solo como "batería". Si el sistema es crítico, inventa un tiempo lógico de respaldo (ej. 4 horas) y amárralo obligatoriamente al problema que resuelve la empresa.
+
+**2. Restricciones de time-delay:**
+
+* **Latencia Local (Edge):** Se requiere un tiempo de respuesta de `[Rango bajo: Ej. < 50ms / < 100ms]` para las acciones críticas en el sitio, como `[Ej. encender alertas visuales / accionar relés locales]`.
+* **Latencia Cloud (Telemetría):** Se admite un delay mayor de `[Rango medio: Ej. 2 a 5 segundos / minutos]` para el envío de datos de telemetría hacia la nube, optimizando el ancho de banda sin perder la capacidad de monitoreo `[Ej. en tiempo real / periódico]`.
+
+> **💡 Instrucción de llenado:** Siempre divide el delay. Los profesores buscan que entiendas que procesar algo localmente (Edge) es más rápido y crítico que enviarlo a internet (Cloud).
+
+---
+
+#### Pregunta 2. Definition of physical layer requirements
+
+| Physical Layer Requirement | Especificación de requisitos |
+| --- | --- |
+| **a) Número y tipos de nodos sensores y actuadores** | **Sensores:**<br>
+
+<br>• `[Cantidad] [Nombre exacto del sensor según el texto]`<br>
+
+<br>• `[Cantidad] [Nombre exacto del sensor según el texto]`<br>
+
+<br>
+
+<br>**Actuadores:**<br>
+
+<br>• `[Cantidad] [Nombre del actuador, ej. Display LCD / LEDs]`<br>
+
+<br>*(Si no hay actuadores, borra lo anterior y escribe: "El caso no especifica actuadores físicos en el nodo; la salida es telemetría pura.")* |
+| **b) Target uncertainty (incertidumbre objetivo)** | • **`[Nombre del sensor 1]`**: Incertidumbre `[Baja/Media]` `[Rango +/- si lo sabes]` para asegurar datos precisos sobre `[Variable que mide]`.<br>
+
+<br>• **`[Nombre del sensor 2]`**: Incertidumbre `[Baja/Media]` requerida para no afectar la medición de `[Variable que mide]`. |
+| **c) Target accuracy and precision de los actuadores** | • **`[Nombre Actuador, ej. LED]`**: Precisión instantánea al encenderse para alertar sin retrasos al usuario.<br>
+
+<br>*(Si no hay actuadores, escribe: "Al no existir actuadores físicos, la precisión del sistema recae en el reloj interno (RTC) del microcontrolador para el estampado exacto de tiempo en los eventos de telemetría.")* |
+| **d) Processing Power para los algoritmos en el Edge node** | • **`[Nombre del Microcontrolador 1]`**: Esfuerzo `[Alto/Medio/Bajo]` ya que se encarga del procesamiento de `[Menciona lo que hace: ej. señales en tiempo real / lógicas de alarma]`.<br>
+
+<br>• **`[Nombre del Microcontrolador 2 - si aplica]`**: Esfuerzo `[Alto/Medio/Bajo]` dedicado a `[Menciona lo que hace: ej. comunicación celular / transmisión]`. |
+
+> **💡 Instrucción de llenado:** Extrae los componentes con Copy-Paste literal del enunciado. Si el texto no te da porcentajes exactos de error para la "Incertidumbre", usa cualificadores (alta precisión / incertidumbre media) y justifica con la variable que están midiendo.
+
+---
+
+#### Pregunta 3. Definition of information layer requirements
+
+| Information Layer Requirement | Especificación de requisitos |
+| --- | --- |
+| **a) Definición de usuarios finales** | • **`[Usuario 1: Ej. Administrador del edificio]`**: Busca `[Objetivo de negocio: ej. monitorear el estado general y recibir reportes]`.<br>
+
+<br>• **`[Usuario 2: Ej. Personal de salud / Técnicos]`**: Busca `[Objetivo de negocio: ej. recibir alertas críticas y generar órdenes de mantenimiento]`. |
+| **b) Servicios que deben proporcionarse a cada usuario** | • **Para el `[Usuario 1]**`: Servicio de `[Ej. monitorización continua]`, Servicio de `[Ej. consulta de historial]`.<br>
+
+<br>• **Para el `[Usuario 2]**`: Servicio de `[Ej. alertas en tiempo real]`, Servicio de `[Ej. recomendaciones automatizadas / diagnóstico]`. |
+| **c) Necesidades de información integrada** | • Se integra la lectura de los eventos de `[Variable física que es un problema, ej. vibración anómala / altos niveles de CO2]` junto con el `[Historial de la base de datos]` para generar `[La acción automática: ej. órdenes de mantenimiento predictivo / alertas críticas al dashboard]`. |
+
+> **💡 Instrucción de llenado:** Esta pregunta es 100% negocio. En la sección (c), no pongas fórmulas ni código. Usa la estructura "Causa física + Historial = Acción automática de valor" (Ej: *Se integran las alertas de los sensores de PM2.5 superando el umbral con el registro del edificio para emitir una orden de limpieza de filtros*).
